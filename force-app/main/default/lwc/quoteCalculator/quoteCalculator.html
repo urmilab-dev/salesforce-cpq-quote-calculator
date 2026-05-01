@@ -1,0 +1,95 @@
+<template>
+    <lightning-card title="CPQ Quote Calculator" icon-name="standard:opportunity">
+
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_medium">
+                Build Your Quote
+            </h2>
+
+            <template for:each={lineItems} for:item="item" for:index="index">
+                <div key={item.id} class="slds-grid slds-gutters slds-m-bottom_small">
+
+                    <div class="slds-col slds-size_3-of-12">
+                        <lightning-input
+                            label="Product Name"
+                            value={item.productName}
+                            data-index={index}
+                            data-field="productName"
+                            onchange={handleLineItemChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-input
+                            type="number"
+                            label="Unit Price"
+                            value={item.unitPrice}
+                            data-index={index}
+                            data-field="unitPrice"
+                            onchange={handleLineItemChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-input
+                            type="number"
+                            label="Quantity"
+                            value={item.quantity}
+                            data-index={index}
+                            data-field="quantity"
+                            onchange={handleLineItemChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-input
+                            type="number"
+                            label="Discount %"
+                            value={item.discountPercent}
+                            data-index={index}
+                            data-field="discountPercent"
+                            onchange={handleLineItemChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+                        <lightning-button
+                            label="Remove"
+                            variant="destructive"
+                            data-index={index}
+                            onclick={removeLineItem}>
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </template>
+
+            <lightning-button
+                label="Add Product"
+                variant="neutral"
+                onclick={addLineItem}
+                class="slds-m-bottom_medium">
+            </lightning-button>
+
+            <lightning-button
+                label="Calculate Quote"
+                variant="brand"
+                onclick={calculateQuote}
+                class="slds-m-left_small slds-m-bottom_medium">
+            </lightning-button>
+
+            <template if:true={quoteResult}>
+                <div class="slds-box slds-m-top_medium">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">Quote Summary</h2>
+                    <p>Subtotal: ${quoteResult.subtotal}</p>
+                    <p>Total Discount: ${quoteResult.totalDiscount}</p>
+                    <p>Final Total: ${quoteResult.finalTotal}</p>
+                    <p>Approval Status: {quoteResult.approvalStatus}</p>
+                    <p>Approval Level: {quoteResult.approvalLevel}</p>
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
